@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Products | ShopInsights</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar"><a class="brand" href="index.html"><span
+                    class="brand-mark"><i></i><i></i><i></i></span><span>Shop<span>Insights</span></span></a><span
+                class="nav-label">Workspace</span>
+            <nav class="side-nav"><a href="dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a><a
+                    href="sales.html"><span class="nav-icon">↗</span>Sales</a><a class="active"
+                    href="products.html"><span class="nav-icon">◇</span>Products</a><a href="customers.html"><span
+                        class="nav-icon">♙</span>Customers</a><a href="reports.html"><span
+                        class="nav-icon">▤</span>Reports</a></nav>
+            <div class="sidebar-help"><strong>Product intelligence</strong>
+                <p>Static catalog insights for the Phase 2 prototype.</p><a href="index.html">Back to website →</a>
+            </div>
+        </aside>
+        <div class="sidebar-overlay"></div>
+        <div class="app-main">
+            <header class="topbar"><button class="mobile-menu">☰</button><label class="search-box">
+                    ⌕
+                    <input type="search" id="productSearch" placeholder="Search products...">
+                </label>
+                <div class="top-actions">
+                    <div class="top-actions">
+
+                        <a href="/logout" class="button secondary">
+                            Logout
+                        </a>
+
+                        <div class="user-chip">
+                            <span class="avatar">AM</span>
+                            <div>
+                                <strong>Alex Morgan</strong>
+                                <small>Store manager</small>
+                            </div>
+                        </div>
+                    </div>
+            </header>
+            <main class="page-content">
+                <div class="page-heading">
+                    <div>
+                        <h1>Product analytics</h1>
+                        <p>Identify best sellers, category leaders, and inventory risks.</p>
+                    </div>
+                    <div class="heading-actions"><button class="button secondary" id="filterBtn">☷
+                            Filter</button><button class="button" id="addProductBtn">
+                            ＋ Add product
+                        </button></div>
+                </div>
+                <section class="kpi-grid">
+                    <article class="card kpi-card">
+                        <div class="kpi-top"><span class="kpi-icon">◇</span></div><span class="kpi-label">Active
+                            products</span><strong class="kpi-value">486</strong><span class="change">↑ 18 new</span>
+                    </article>
+                    <article class="card kpi-card">
+                        <div class="kpi-top"><span class="kpi-icon">★</span></div><span class="kpi-label">Best seller
+                            revenue</span><strong class="kpi-value">$12,840</strong><span class="change">↑ 14.2%</span>
+                    </article>
+                    <article class="card kpi-card">
+                        <div class="kpi-top"><span class="kpi-icon">!</span></div><span class="kpi-label">Low stock
+                            items</span><strong class="kpi-value">24</strong><span class="change down">Needs
+                            attention</span>
+                    </article>
+                    <article class="card kpi-card">
+                        <div class="kpi-top"><span class="kpi-icon">◎</span></div><span class="kpi-label">Sell-through
+                            rate</span><strong class="kpi-value">72.4%</strong><span class="change">↑ 4.8%</span>
+                    </article>
+                </section>
+                <section class="three-grid">
+                    <article class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Top categories</h2><span class="card-subtitle">By product
+                                    revenue</span>
+                            </div>
+                        </div>
+                        <div class="progress-list">
+                            <div class="progress-row"><span>Fashion</span><strong>$35.4k</strong>
+                                <div class="progress-track"><i style="width:86%"></i></div>
+                            </div>
+                            <div class="progress-row"><span>Electronics</span><strong>$23.8k</strong>
+                                <div class="progress-track"><i style="width:64%"></i></div>
+                            </div>
+                            <div class="progress-row"><span>Home</span><strong>$14.2k</strong>
+                                <div class="progress-track"><i style="width:43%"></i></div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Inventory health</h2><span class="card-subtitle">Current catalog
+                                    status</span>
+                            </div>
+                        </div>
+                        <div class="donut-wrap">
+                            <div class="donut"
+                                style="background:conic-gradient(#aeca2b 0 78%,#f3a45d 78% 92%,#c95858 92%)">
+                                <div class="donut-center"><strong>486</strong><small>Products</small></div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Quick insights</h2><span class="card-subtitle">Product signals to
+                                    watch</span>
+                            </div>
+                        </div>
+                        <div class="metric-list">
+                            <div class="metric-row"><span>Products gaining momentum</span><strong>18</strong></div>
+                            <div class="metric-row"><span>Slow-moving products</span><strong>31</strong></div>
+                            <div class="metric-row"><span>Out of stock</span><strong>7</strong></div>
+                            <div class="metric-row"><span>New this month</span><strong>22</strong></div>
+                        </div>
+                    </article>
+                </section>
+                <section class="table-card card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Product performance</h2><span class="card-subtitle">Static product
+                                catalog overview</span>
+                        </div><select class="select" id="sortProducts">
+                            <option>Revenue: high to low</option>
+                            <option>Units sold</option>
+                            <option>Stock level</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Units sold</th>
+                                    <th>Revenue</th>
+                                    <th>Stock</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="cell-main"><span class="product-thumb">SH</span>
+                                            <div><strong>Classic Sneakers</strong><small>SKU-1048</small></div>
+                                        </div>
+                                    </td>
+                                    <td>Footwear</td>
+                                    <td>$64.00</td>
+                                    <td>842</td>
+                                    <td>$12,840</td>
+                                    <td><span class="status">In stock</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="cell-main"><span class="product-thumb">HP</span>
+                                            <div><strong>Wireless Headphones</strong><small>SKU-2051</small></div>
+                                        </div>
+                                    </td>
+                                    <td>Electronics</td>
+                                    <td>$89.50</td>
+                                    <td>615</td>
+                                    <td>$10,246</td>
+                                    <td><span class="status">In stock</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="cell-main"><span class="product-thumb">BG</span>
+                                            <div><strong>Canvas Weekender</strong><small>SKU-1132</small></div>
+                                        </div>
+                                    </td>
+                                    <td>Accessories</td>
+                                    <td>$74.00</td>
+                                    <td>509</td>
+                                    <td>$8,415</td>
+                                    <td><span class="status low">Low stock</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="cell-main"><span class="product-thumb">LM</span>
+                                            <div><strong>Minimal Desk Lamp</strong><small>SKU-3094</small></div>
+                                        </div>
+                                    </td>
+                                    <td>Home</td>
+                                    <td>$48.00</td>
+                                    <td>438</td>
+                                    <td>$6,972</td>
+                                    <td><span class="status">In stock</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <div class="demo-toast"></div>
+    <script src="js/dashboard.js"></script>
+    <footer class="app-footer">
+        ShopInsights © 2026 | Designed by:Samruddhi Nade,Raisa Sebastian,Nirmiti Vidhate
+    </footer>
+</body>
+
+</html>

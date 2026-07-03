@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sales | ShopInsights</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/dashboard.css"></head>
+<body><div class="app-shell">
+  <aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark"><i></i><i></i><i></i></span><span>Shop<span>Insights</span></span></a><span class="nav-label">Workspace</span><nav class="side-nav"><a href="dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a><a class="active" href="sales.html"><span class="nav-icon">↗</span>Sales</a><a href="products.html"><span class="nav-icon">◇</span>Products</a><a href="customers.html"><span class="nav-icon">♙</span>Customers</a><a href="reports.html"><span class="nav-icon">▤</span>Reports</a></nav><div class="sidebar-help"><strong>Phase 2 prototype</strong><p>Filters update the interface only. All sales are demo records.</p><a href="index.html">Back to website →</a></div></aside><div class="sidebar-overlay"></div>
+  <div class="app-main"><header class="topbar"><button class="mobile-menu" aria-label="Open sidebar">☰</button><label class="search-box">⌕<input type="search" placeholder="Search sales..."></label><div class="top-actions">
+    
+    <a href="/logout" class="button secondary">
+        Logout
+    </a>
+
+    <div class="user-chip">
+        <span class="avatar">AM</span>
+        <div>
+            <strong>Alex Morgan</strong>
+            <small>Store manager</small>
+        </div>
+    </div>
+</div></header>
+  <main class="page-content"><div class="page-heading"><div><h1>Sales analytics</h1><p id="filter-summary">Track revenue, orders, and channel performance.</p></div><div class="heading-actions">
+    <button class="button secondary"
+            id="refreshBtn">
+        ↻ Refresh
+    </button>
+</div></div>
+  <div class="filter-bar"><div class="filter-control">
+    <label>Period</label>
+    <select id="periodFilter">
+        <option>Last 30 days</option>
+        <option>Last 7 days</option>
+        <option>This year</option>
+    </select>
+</div>
+
+<div class="filter-control">
+    <label>Category</label>
+    <select id="categoryFilter">
+        <option>All categories</option>
+        <option>Fashion</option>
+        <option>Electronics</option>
+        <option>Footwear</option>
+        <option>Accessories</option>
+        <option>Home</option>
+    </select>
+</div>
+
+<div class="filter-control">
+    <label>Status</label>
+    <select id="statusFilter">
+        <option>All orders</option>
+        <option>Completed</option>
+        <option>Processing</option>
+    </select>
+</div>
+<span class="filter-spacer"></span><button class="button secondary" id="clearFiltersBtn">
+    Clear filters
+</button></div>
+  <section class="kpi-grid"><article class="card kpi-card"><div class="kpi-top"><span class="kpi-icon">$</span></div><span class="kpi-label">Gross sales</span><strong class="kpi-value" id="grossSales">$92,480</strong><span class="change">↑ 11.2%</span></article><article class="card kpi-card"><div class="kpi-top"><span class="kpi-icon">↩</span></div><span class="kpi-label">Refunds</span><strong class="kpi-value" id="refunds">$2,890</strong><span class="change down">↑ 1.4%</span></article><article class="card kpi-card"><div class="kpi-top"><span class="kpi-icon">▤</span></div><span class="kpi-label">Net orders</span><strong class="kpi-value" id="netOrders">1,284</strong><span class="change">↑ 8.7%</span></article><article class="card kpi-card"><div class="kpi-top"><span class="kpi-icon">◎</span></div><span class="kpi-label">Average order</span><strong class="kpi-value" id="avgOrder">$69.56</strong><span class="change">↑ 3.1%</span></article></section>
+  <section class="split-grid"><article class="card"><div class="card-header"><div><h2 class="card-title">Daily sales</h2><span class="card-subtitle">Orders over the last seven days</span></div><span class="change">+18.4%</span></div><div class="bar-chart">
+
+<div class="bar-item">
+    <span id="bar1"
+          style="height:42%"
+          title="$420 Sales"></span>
+    <small id="label1">Mon</small>
+</div>
+
+<div class="bar-item">
+    <span id="bar2"
+          style="height:58%"
+          title="$580 Sales"></span>
+    <small id="label2">Tue</small>
+</div>
+
+<div class="bar-item">
+    <span id="bar3"
+          style="height:48%"
+          title="$480 Sales"></span>
+    <small id="label3">Wed</small>
+</div>
+
+<div class="bar-item">
+    <span id="bar4"
+          style="height:76%"
+          title="$760 Sales"></span>
+    <small id="label4">Thu</small>
+</div>
+
+<div class="bar-item">
+    <span id="bar5"
+          style="height:67%"
+          title="$670 Sales"></span>
+    <small id="label5">Fri</small>
+</div>
+
+<div class="bar-item active">
+    <span id="bar6"
+          style="height:94%"
+          title="$940 Sales"></span>
+    <small id="label6">Sat</small>
+</div>
+
+<div class="bar-item">
+    <span id="bar7"
+          style="height:71%"
+          title="$710 Sales"></span>
+    <small id="label7">Sun</small>
+</div>
+
+</div></article><article class="card"><div class="card-header"><div><h2 class="card-title">Sales channels</h2><span class="card-subtitle">Where orders are coming from</span></div></div><div class="progress-list">
+
+    <div class="progress-row">
+        <span>Online store</span>
+        <strong id="onlineValue">58%</strong>
+        <div class="progress-track">
+            <i id="onlineBar" style="width:58%"></i>
+        </div>
+    </div>
+
+    <div class="progress-row">
+        <span>Marketplace</span>
+        <strong id="marketValue">24%</strong>
+        <div class="progress-track">
+            <i id="marketBar" style="width:24%"></i>
+        </div>
+    </div>
+
+    <div class="progress-row">
+        <span>Social commerce</span>
+        <strong id="socialValue">12%</strong>
+        <div class="progress-track">
+            <i id="socialBar" style="width:12%"></i>
+        </div>
+    </div>
+
+    <div class="progress-row">
+        <span>Other</span>
+        <strong id="otherValue">6%</strong>
+        <div class="progress-track">
+            <i id="otherBar" style="width:6%"></i>
+        </div>
+    </div>
+
+</div></article></section>
+  <section class="table-card card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Sales transactions</h2>
+        <span class="card-subtitle">Showing 5 of 1,284 demo orders</span>
+      </div>
+    </div>
+    <div id="loading" style="display:none; text-align:center; padding:20px;">
+    Loading sales data...
+</div>
+    <div class="table-wrap">
+    <div class="table-actions">
+    <button id="exportSalesBtn" class="button">
+        Export CSV
+    </button>
+</div>
+
+    <table class="data-table">
+    
+<thead>
+  <tr>
+    <th>
+      Order ID</th>
+      <th>Customer</th>
+      <th>Category</th>
+      <th>Quantity</th>
+      <th>Revenue</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>
+      #SI-2849</td>
+      <td>Olivia Martin</td>
+      <td>Footwear</td>
+      <td>2</td>
+      <td>$128.00</td>
+      <td>
+        <span class="status">
+          Completed</span></td></tr><tr><td>#SI-2848</td><td>Noah Williams</td><td>Electronics</td><td>1</td><td>$89.50</td><td><span class="status pending">Processing</span></td></tr><tr><td>#SI-2847</td><td>Emma Davis</td><td>Accessories</td><td>1</td><td>$74.00</td><td><span class="status">Completed</span></td></tr><tr><td>#SI-2846</td><td>Liam Brown</td><td>Home</td><td>3</td><td>$146.25</td><td><span class="status">Completed</span></td></tr><tr><td>#SI-2845</td><td>Ava Wilson</td><td>Fashion</td><td>2</td><td>$112.00</td><td><span class="status pending">Processing</span>
+          </td>
+        </tr>
+      </tbody>
+    </table></div></section>
+  </main></div></div><div class="demo-toast"></div>
+
+  <script src="js/dashboard.js"> </script>
+  <script>
+const exportBtn = document.getElementById("exportSalesBtn");
+const loading = document.getElementById("loading");
+
+window.addEventListener("load", () => {
+    loading.style.display = "block";
+
+    setTimeout(() => {
+        loading.style.display = "none";
+    }, 1000);
+});
+
+if (exportBtn) {
+    exportBtn.addEventListener("click", () => {
+
+        alert("Sales report is being downloaded...");
+
+        window.location.href = "/api/export/sales";
+
+    });
+}
+</script>
+<script>
+
+const periodFilter = document.getElementById("periodFilter");
+const grossSales = document.getElementById("grossSales");
+const refunds = document.getElementById("refunds");
+const netOrders = document.getElementById("netOrders");
+const avgOrder = document.getElementById("avgOrder");
+const onlineBar = document.getElementById("onlineBar");
+const marketBar = document.getElementById("marketBar");
+const socialBar = document.getElementById("socialBar");
+const otherBar = document.getElementById("otherBar");
+
+const onlineValue = document.getElementById("onlineValue");
+const marketValue = document.getElementById("marketValue");
+const socialValue = document.getElementById("socialValue");
+const otherValue = document.getElementById("otherValue");
+const bars = document.querySelectorAll(".bar-item span");
+function updateChart(data) {
+
+    const max = Math.max(...data);
+
+    bars.forEach((bar, index) => {
+
+        const percentage =
+            (data[index] / max) * 100;
+
+        console.log("Setting height:",percentage); // ADD THIS
+
+        bar.style.height = percentage + "%";
+
+    });
+
+}
+const bar1 = document.getElementById("bar1");
+const bar2 = document.getElementById("bar2");
+const bar3 = document.getElementById("bar3");
+const bar4 = document.getElementById("bar4");
+const bar5 = document.getElementById("bar5");
+const bar6 = document.getElementById("bar6");
+const bar7 = document.getElementById("bar7");
+
+const label1 = document.getElementById("label1");
+const label2 = document.getElementById("label2");
+const label3 = document.getElementById("label3");
+const label4 = document.getElementById("label4");
+const label5 = document.getElementById("label5");
+const label6 = document.getElementById("label6");
+const label7 = document.getElementById("label7");
+
+document.querySelectorAll(".progress-row").forEach(row => {
+
+    row.addEventListener("click", function () {
+
+        // Remove previous highlight
+        document.querySelectorAll(".progress-row")
+            .forEach(r => r.classList.remove("selected-channel"));
+
+        // Highlight clicked row
+        this.classList.add("selected-channel");
+
+        // Show selected channel
+        const channel =
+            this.children[0].textContent;
+
+        alert("Showing sales data for " + channel);
+
+    });
+
+});document.querySelectorAll(".progress-row").forEach(row => {
+
+    row.addEventListener("click", function () {
+
+        // Remove previous highlight
+        document.querySelectorAll(".progress-row")
+            .forEach(r => r.classList.remove("selected-channel"));
+
+        // Highlight clicked row
+        this.classList.add("selected-channel");
+
+        // Show selected channel
+        const channel =
+            this.children[0].textContent;
+
+        alert("Showing sales data for " + channel);
+
+    });
+
+});
+
+periodFilter.addEventListener("change", () => {
+  console.log("Filter changed:", periodFilter.value);
+console.log("Bars found:", bars.length);
+
+    if (periodFilter.value === "Last 7 days") {
+
+    grossSales.textContent = "$2,145";
+    refunds.textContent = "$120";
+    netOrders.textContent = "8";
+    avgOrder.textContent = "$268.12";
+    onlineBar.style.width = "40%";
+marketBar.style.width = "30%";
+socialBar.style.width = "20%";
+otherBar.style.width = "10%";
+
+onlineValue.textContent = "40%";
+marketValue.textContent = "30%";
+socialValue.textContent = "20%";
+otherValue.textContent = "10%";
+
+label1.textContent = "Mon";
+label2.textContent = "Tue";
+label3.textContent = "Wed";
+label4.textContent = "Thu";
+label5.textContent = "Fri";
+label6.textContent = "Sat";
+label7.textContent = "Sun";
+
+    updateChart([120, 450, 200, 400, 250, 350, 300]);
+}
+
+    else if (periodFilter.value === "This year") {
+
+    grossSales.textContent = "$24,680";
+    refunds.textContent = "$450";
+    netOrders.textContent = "96";
+    avgOrder.textContent = "$257.08";
+    onlineBar.style.width = "65%";
+marketBar.style.width = "20%";
+socialBar.style.width = "10%";
+otherBar.style.width = "5%";
+
+onlineValue.textContent = "65%";
+marketValue.textContent = "20%";
+socialValue.textContent = "10%";
+otherValue.textContent = "5%";
+
+label1.textContent = "Jan";
+label2.textContent = "Feb";
+label3.textContent = "Mar";
+label4.textContent = "Apr";
+label5.textContent = "May";
+label6.textContent = "Jun";
+label7.textContent = "Jul";
+
+    updateChart([900, 750, 850, 600, 950, 1000, 800]);
+}
+    else {
+
+        grossSales.textContent = "$92,480";
+        refunds.textContent = "$2,890";
+        netOrders.textContent = "1,284";
+        avgOrder.textContent = "$69.56";
+        onlineBar.style.width = "58%";
+marketBar.style.width = "24%";
+socialBar.style.width = "12%";
+otherBar.style.width = "6%";
+
+onlineValue.textContent = "58%";
+marketValue.textContent = "24%";
+socialValue.textContent = "12%";
+otherValue.textContent = "6%";
+
+        updateChart([420, 580, 480, 760, 670, 940, 710]);
+
+    }
+
+});
+
+</script>
+
+<script>
+window.addEventListener("load", () => {
+
+    const categoryFilter =
+        document.getElementById("categoryFilter");
+
+    categoryFilter.addEventListener("change", () => {
+
+        const rows =
+            document.querySelectorAll(".data-table tbody tr");
+
+        const selected =
+            categoryFilter.value;
+
+        rows.forEach(row => {
+
+            const category =
+                row.cells[2].innerText.trim();
+
+            if (
+                selected === "All categories" ||
+                category === selected
+            ) {
+                row.style.display = "";
+            }
+            else {
+                row.style.display = "none";
+            }
+
+        });
+
+    });
+
+});
+</script>
+
+<script>
+window.addEventListener("load", () => {
+
+    const statusFilter =
+        document.getElementById("statusFilter");
+
+    statusFilter.addEventListener("change", () => {
+
+        const rows =
+            document.querySelectorAll(".data-table tbody tr");
+
+        const selected =
+            statusFilter.value;
+
+        rows.forEach(row => {
+
+            const status =
+                row.cells[5].innerText.trim();
+
+            if (
+                selected === "All orders" ||
+                status === selected
+            ) {
+                row.style.display = "";
+            }
+            else {
+                row.style.display = "none";
+            }
+
+        });
+
+    });
+
+});
+</script>
+
+<script>
+
+window.addEventListener("load", () => {
+
+    const clearBtn =
+        document.getElementById("clearFiltersBtn");
+
+    clearBtn.addEventListener("click", () => {
+
+        // Reset dropdowns
+        document.getElementById("periodFilter").value =
+            "Last 30 days";
+
+        document.getElementById("categoryFilter").value =
+            "All categories";
+
+        document.getElementById("statusFilter").value =
+            "All orders";
+
+        // Reset KPI cards
+        grossSales.textContent = "$92,480";
+        refunds.textContent = "$2,890";
+        netOrders.textContent = "1,284";
+        avgOrder.textContent = "$69.56";
+        onlineBar.style.width = "58%";
+marketBar.style.width = "24%";
+socialBar.style.width = "12%";
+otherBar.style.width = "6%";
+
+onlineValue.textContent = "58%";
+marketValue.textContent = "24%";
+socialValue.textContent = "12%";
+otherValue.textContent = "6%";
+
+        // Show all rows
+        const rows =
+            document.querySelectorAll(".data-table tbody tr");
+
+        rows.forEach(row => {
+            row.style.display = "";
+        });
+
+    });
+
+});
+
+</script>
+
+<script>
+window.addEventListener("load", () => {
+
+    const refreshBtn =
+        document.getElementById("refreshBtn");
+
+    refreshBtn.addEventListener("click", () => {
+
+        location.reload();
+
+    });
+
+});
+</script>
+
+<footer class="app-footer">
+    ShopInsights © 2026 | Designed by:Samruddhi Nade,Raisa Sebastian,Nirmiti Vidhate
+</footer>
+  </body>
+  </html>

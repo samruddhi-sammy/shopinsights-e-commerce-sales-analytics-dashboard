@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - ShopInsights</title>
+    <style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f7f8f3;
+    min-height:100vh;
+}
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+.left{
+    width:40%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+    background:#f7f8f3;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    width:100%;
+    max-width:420px;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#08281f;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#666;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:14px;
+}
+
+input:focus{
+    outline:none;
+    border-color:#c8f23a;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#c8f23a;
+    color:#08281f;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#b7e228;
+}
+
+.message{
+    margin-top:15px;
+    color:red;
+}
+
+.right{
+    width:60%;
+    background:url("bgimg.png") center center;
+    background-size:cover;
+    position:relative;
+}
+
+.overlay{
+    position:absolute;
+    bottom:60px;
+    left:60px;
+    max-width:450px;
+}
+
+.overlay h1{
+    color:#08281f;
+    font-size:48px;
+    margin-bottom:15px;
+}
+
+.overlay p{
+    color:#35554b;
+    font-size:18px;
+    line-height:1.6;
+}
+
+@media(max-width:900px){
+
+    .right{
+        display:none;
+    }
+
+    .left{
+        width:100%;
+    }
+}
+</style>
+</head>
+<body>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+
+        <div class="card">
+
+            <div class="logo">ShopInsights</div>
+
+            <p class="subtitle">
+                Create your account and start tracking ecommerce performance
+            </p>
+
+            <input id="full_name" placeholder="Full Name">
+
+            <input id="email" placeholder="Email">
+
+            <input id="username" placeholder="Username">
+
+            <input id="password"
+                   type="password"
+                   placeholder="Password">
+
+            <button onclick="registerUser()">
+                Create Account
+            </button>
+
+            <p style="margin-top:20px;">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+
+            <div id="message" class="message"></div>
+
+        </div>
+
+    </div>
+
+    <div class="right">
+
+        <div class="overlay">
+
+            <h1>Start Growing.</h1>
+
+            <p>
+                Monitor sales, analyze customer behavior,
+                discover trends, and make smarter business
+                decisions with ShopInsights.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+<script>
+async function registerUser() {
+
+    const full_name =
+        document.getElementById("full_name").value;
+
+    const email =
+        document.getElementById("email").value;
+
+    const username =
+        document.getElementById("username").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    const response = await fetch("/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            full_name: full_name,
+            email: email,
+            username: username,
+            password: password
+        })
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+
+        document.getElementById("message").style.color = "green";
+        document.getElementById("message").textContent =
+            "Registration successful! Redirecting...";
+
+        setTimeout(() => {
+            window.location.href = "/login.html";
+        }, 1500);
+
+    } else {
+
+        document.getElementById("message").style.color = "red";
+        document.getElementById("message").textContent =
+            data.error;
+    }
+}
+</script>
+<footer class="app-footer">
+    ShopInsights © 2026 | Designed by:Samruddhi Nade,Raisa Sebastian,Nirmiti Vidhate
+</footer>
+</body>
+</html>

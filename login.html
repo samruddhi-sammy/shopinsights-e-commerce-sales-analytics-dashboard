@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - ShopInsights</title>
+    <style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f7f8f3;
+    min-height:100vh;
+}
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* Left Side */
+.left{
+    width:40%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+    background:#f7f8f3;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    width:100%;
+    max-width:400px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#08281f;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#666;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:14px;
+}
+
+input:focus{
+    outline:none;
+    border-color:#c8f23a;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#c8f23a;
+    color:#08281f;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#b7e228;
+}
+
+.message{
+    margin-top:15px;
+    color:red;
+}
+
+/* Right Side */
+.right{
+    width:60%;
+    background:url("bgimg.png") center center;
+    background-size:cover;
+    position:relative;
+}
+
+.overlay{
+    position:absolute;
+    bottom:60px;
+    left:60px;
+    max-width:450px;
+}
+
+.overlay h1{
+    color:#08281f;
+    font-size:48px;
+    margin-bottom:15px;
+}
+
+.overlay p{
+    color:#35554b;
+    font-size:18px;
+    line-height:1.6;
+}
+
+/* Mobile */
+@media(max-width:900px){
+
+    .right{
+        display:none;
+    }
+
+    .left{
+        width:100%;
+    }
+}
+</style>
+</head>
+<body>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+
+        <div class="card">
+
+            <div class="logo">ShopInsights</div>
+
+            <p class="subtitle">
+                Sign in to access your analytics dashboard
+            </p>
+
+            <input id="username" placeholder="Username">
+
+            <input id="password"
+                   type="password"
+                   placeholder="Password">
+
+            <button onclick="login()">Login</button>
+
+            <p style="margin-top:20px;">
+                Don't have an account?
+                <a href="register.html">Register</a>
+            </p>
+
+            <div id="message" class="message"></div>
+
+        </div>
+
+    </div>
+
+    <div class="right">
+
+        <div class="overlay">
+            <h1>Grow Smarter.</h1>
+
+            <p>
+                Track sales, customers, products and
+                revenue insights from one modern dashboard.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+<script>
+async function login() {
+
+    const username =
+        document.getElementById("username").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    const response = await fetch("/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            username: username,
+            password: password
+        })
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+        window.location.href = "/dashboard.html";
+    } else {
+        document.getElementById("message").textContent =
+            data.error;
+    }
+}
+</script>
+<footer class="app-footer">
+    ShopInsights © 2026 | Designed by:Samruddhi Nade,Raisa Sebastian,Nirmiti Vidhate
+</footer>
+</body>
+</html>

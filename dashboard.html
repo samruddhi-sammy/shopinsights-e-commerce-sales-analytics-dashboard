@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | ShopInsights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <!-- Shared application shell: the same navigation appears on every Phase 2 page. -->
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark"><i></i><i></i><i></i></span><span>Shop<span>Insights</span></span></a>
+      <span class="nav-label">Workspace</span>
+      <nav class="side-nav">
+        <a class="active" href="dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a>
+        <a href="sales.html"><span class="nav-icon">↗</span>Sales</a>
+        <a href="products.html"><span class="nav-icon">◇</span>Products</a>
+        <a href="customers.html"><span class="nav-icon">♙</span>Customers</a>
+        <a href="reports.html"><span class="nav-icon">▤</span>Reports</a>
+      </nav>
+      <div class="sidebar-help"><strong>Phase 2 prototype</strong><p>All numbers are static demo data for exploring the interface.</p><a href="index.html">Back to website →</a></div>
+    </aside>
+    <div class="sidebar-overlay"></div>
+    <div class="app-main">
+      <header class="topbar">
+        <button class="mobile-menu" aria-label="Open sidebar" aria-expanded="false">☰</button>
+        <label class="search-box">⌕<input type="search" placeholder="Search anything..."></label>
+        <div class="top-actions">
+            <a href="/logout" class="button secondary">Logout</a><div class="user-chip"><span class="avatar">AM</span><div><strong>Alex Morgan</strong><small>Store manager</small></div></div></div>
+      </header>
+      <main class="page-content">
+        <div class="page-heading"><div><h1>Dashboard overview</h1><p>Welcome back, Alex. Here is what is happening today.</p></div><div class="heading-actions"><a class="button" href="reports.html">View reports →</a></div></div>
+
+        <section class="kpi-grid" aria-label="Key performance indicators">
+          <article class="card kpi-card"><div class="kpi-top"><span class="kpi-icon">$</span><span class="more">•••</span></div><span class="kpi-label">Total revenue</span><strong class="kpi-value">$84,290</strong><span class="change">↑ 12.8%</span><svg class="kpi-spark" viewBox="0 0 90 34"><path d="M2 30 C15 27 19 19 30 22 S48 28 57 16 S73 12 88 3"/></svg></article>
+          <article class="card kpi-card"><div class="kpi-top"><span class="kpi-icon">▤</span><span class="more">•••</span></div><span class="kpi-label">Total orders</span><strong class="kpi-value">12,846</strong><span class="change">↑ 8.4%</span><svg class="kpi-spark" viewBox="0 0 90 34"><path d="M2 27 C14 15 22 24 33 18 S48 23 60 12 S74 17 88 5"/></svg></article>
+          <article class="card kpi-card"><div class="kpi-top"><span class="kpi-icon">♙</span><span class="more">•••</span></div><span class="kpi-label">Customers</span><strong class="kpi-value">8,492</strong><span class="change">↑ 6.2%</span><svg class="kpi-spark" viewBox="0 0 90 34"><path d="M2 29 C16 30 21 22 32 24 S51 13 61 17 S76 8 88 5"/></svg></article>
+          <article class="card kpi-card"><div class="kpi-top"><span class="kpi-icon">◎</span><span class="more">•••</span></div><span class="kpi-label">Conversion rate</span><strong class="kpi-value">3.42%</strong><span class="change down">↓ 0.6%</span><svg class="kpi-spark" viewBox="0 0 90 34"><path d="M2 12 C15 8 22 17 32 13 S48 7 58 18 S75 18 88 27" style="stroke:#c95858"/></svg></article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="card">
+            <div class="card-header"><div><h2 class="card-title">Revenue overview</h2>
+              <span class="card-subtitle">Revenue and growth across the year</span></div>
+            <select class="select" id="revenueFilter"><option>Monthly</option>
+              <option>Weekly</option>
+            </select>
+          </div>
+            <div class="line-chart"><div class="chart-grid"><span><small>$30k</small></span><span><small>$20k</small></span><span><small>$10k</small></span><span><small>$0</small></span></div><svg viewBox="0 0 700 240" preserveAspectRatio="none"><defs><linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d8ff4f" stop-opacity=".38"/><stop offset="100%" stop-color="#d8ff4f" stop-opacity="0"/></linearGradient></defs>
+             <path id="revenueArea"
+      class="area"
+      d="M0 205 C45 185 70 190 105 160 S170 180 210 135 S275 145 315 118 S375 130 420 82 S485 104 530 70 S615 68 700 22 L700 240 L0 240Z"/>
+
+<path id="revenueLine"
+      class="line"
+      d="M0 205 C45 185 70 190 105 160 S170 180 210 135 S275 145 315 118 S375 130 420 82 S485 104 530 70 S615 68 700 22"/>
+            </svg><div class="chart-labels" id="chartLabels"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span><span>Dec</span></div></div>
+          </article>
+          <article class="card"><div class="card-header"><div><h2 class="card-title">Sales by category</h2><span class="card-subtitle">Revenue contribution</span></div>
+            <button class="text-button"
+        id="categoryDetailsBtn">
+    Details
+</button>
+<div class="donut-wrap"><div class="donut"><div class="donut-center"><strong>$84k</strong><small>Total sales</small></div></div><div class="legend"><span><i></i>Fashion <b>42%</b></span><span><i></i>Electronics <b>28%</b></span><span><i></i>Home <b>17%</b></span><span><i></i>Other <b>13%</b></span></div></div></article>
+        </section>
+
+        <section class="table-card card">
+          <div class="card-header"><div><h2 class="card-title">Recent orders</h2><span class="card-subtitle">Latest activity from your store</span></div><a class="text-button" href="sales.html">View all →</a></div>
+          <div class="table-wrap"><table class="data-table"><thead><tr><th>Order</th><th>Customer</th><th>Product</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+            <tr><td>#SI-2849</td><td>Olivia Martin</td><td><div class="cell-main"><span class="product-thumb">SH</span><div><strong>Classic Sneakers</strong><small>Footwear</small></div></div></td><td>Jun 19, 2026</td><td><strong>$128.00</strong></td><td><span class="status">Completed</span></td></tr>
+            <tr><td>#SI-2848</td><td>Noah Williams</td><td><div class="cell-main"><span class="product-thumb">HP</span><div><strong>Wireless Headphones</strong><small>Electronics</small></div></div></td><td>Jun 19, 2026</td><td><strong>$89.50</strong></td><td><span class="status pending">Processing</span></td></tr>
+            <tr><td>#SI-2847</td><td>Emma Davis</td><td><div class="cell-main"><span class="product-thumb">BG</span><div><strong>Canvas Weekender</strong><small>Accessories</small></div></div></td><td>Jun 18, 2026</td><td><strong>$74.00</strong></td><td><span class="status">Completed</span></td></tr>
+          </tbody></table></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="demo-toast"></div><script src="js/dashboard.js"></script>
+<script>
+const revenueFilter = document.getElementById("revenueFilter");
+const chartLabels = document.getElementById("chartLabels");
+
+revenueFilter.addEventListener("change", () => {
+
+    if (revenueFilter.value === "Weekly") {
+
+        chartLabels.innerHTML = `
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+            <span>Sun</span>
+        `;
+
+    } else {
+
+        chartLabels.innerHTML = `
+            <span>Jan</span>
+            <span>Mar</span>
+            <span>May</span>
+            <span>Jul</span>
+            <span>Sep</span>
+            <span>Nov</span>
+            <span>Dec</span>
+        `;
+    }
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const revenueFilter = document.getElementById("revenueFilter");
+    const chartLabels = document.getElementById("chartLabels");
+    const revenueLine = document.getElementById("revenueLine");
+    const revenueArea = document.getElementById("revenueArea");
+
+    console.log(revenueFilter);
+    console.log(chartLabels);
+    console.log(revenueLine);
+    console.log(revenueArea);
+
+    revenueFilter.addEventListener("change", () => {
+
+        if (revenueFilter.value === "Weekly") {
+
+            chartLabels.innerHTML = `
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+                <span>Sun</span>
+            `;
+
+            revenueLine.setAttribute(
+                "d",
+                "M0 180 C60 100 120 160 180 90 S300 150 360 70 S480 110 540 40 S620 60 700 20"
+            );
+
+            revenueArea.setAttribute(
+                "d",
+                "M0 180 C60 100 120 160 180 90 S300 150 360 70 S480 110 540 40 S620 60 700 20 L700 240 L0 240Z"
+            );
+
+        } else {
+
+            chartLabels.innerHTML = `
+                <span>Jan</span>
+                <span>Mar</span>
+                <span>May</span>
+                <span>Jul</span>
+                <span>Sep</span>
+                <span>Nov</span>
+                <span>Dec</span>
+            `;
+
+            revenueLine.setAttribute(
+                "d",
+                "M0 205 C45 185 70 190 105 160 S170 180 210 135 S275 145 315 118 S375 130 420 82 S485 104 530 70 S615 68 700 22"
+            );
+
+            revenueArea.setAttribute(
+                "d",
+                "M0 205 C45 185 70 190 105 160 S170 180 210 135 S275 145 315 118 S375 130 420 82 S485 104 530 70 S615 68 700 22 L700 240 L0 240Z"
+            );
+        }
+    });
+
+});
+</script>
+
+<script>
+
+const detailsBtn =
+    document.getElementById("categoryDetailsBtn");
+
+detailsBtn.addEventListener("click", () => {
+
+    alert(
+        "Electronics: ₹2,315\n" +
+        "Footwear: ₹1,490\n" +
+        "Accessories: ₹1,250\n" +
+        "Fashion: ₹1,230"
+    );
+
+});
+
+</script>
+
+<footer class="app-footer">
+    ShopInsights © 2026 | Designed by:Samruddhi Nade,Raisa Sebastian,Nirmiti Vidhate
+</footer>
+</body>
+</html>

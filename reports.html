@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Reports | ShopInsights</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar"><a class="brand" href="index.html"><span
+                    class="brand-mark"><i></i><i></i><i></i></span><span>Shop<span>Insights</span></span></a><span
+                class="nav-label">Workspace</span>
+            <nav class="side-nav"><a href="dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a><a
+                    href="sales.html"><span class="nav-icon">↗</span>Sales</a><a href="products.html"><span
+                        class="nav-icon">◇</span>Products</a><a href="customers.html"><span
+                        class="nav-icon">♙</span>Customers</a><a class="active" href="reports.html"><span
+                        class="nav-icon">▤</span>Reports</a></nav>
+            <div class="sidebar-help"><strong>Report center</strong>
+                <p>Exports are UI-only until backend and export phases.</p><a href="index.html">Back to website →</a>
+            </div>
+        </aside>
+        <div class="sidebar-overlay"></div>
+        <div class="app-main">
+            <header class="topbar"><button class="mobile-menu">☰</button><label class="search-box">⌕<input type="search"
+                        placeholder="Search reports..."></label>
+                <div class="top-actions">
+
+                        <a href="/logout" class="button secondary">
+                            Logout
+                        </a>
+
+                        <div class="user-chip">
+                            <span class="avatar">AM</span>
+                            <div>
+                                <strong>Alex Morgan</strong>
+                                <small>Store manager</small>
+                            </div>
+                        </div>
+                    </div>
+            </header>
+            <main class="page-content">
+                <div class="page-heading">
+                    <div>
+                        <h1>Reports</h1>
+                        <p>Prepare clear summaries for your team and stakeholders.</p>
+                    </div>
+                    <div class="heading-actions"></div>
+                    </div>
+                <section class="card" style="margin-top:18px">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Build a custom report</h2><span class="card-subtitle">Choose the data
+                                and format for your export</span>
+                        </div>
+                    </div>
+                    <div class="export-builder">
+                        <div>
+                            <h3 class="card-title" style="margin-bottom:12px">Include sections</h3>
+                            <div class="option-list"><label class="check-option"><input type="checkbox" checked>
+                                    Executive summary</label><label class="check-option"><input type="checkbox" checked>
+                                    Revenue and sales</label><label class="check-option"><input type="checkbox" checked>
+                                    Product performance</label><label class="check-option"><input type="checkbox">
+                                    Customer analytics</label></div>
+                        </div>
+                        <div>
+                            <h3 class="card-title" style="margin-bottom:12px">Export format</h3>
+                            <div class="format-options"><button
+                                    class="format-option active"><strong>CSV</strong><small>Spreadsheet
+                                        data</small></button>
+                            </div>
+                            <div class="filter-control" style="margin-top:16px">
+                                <label>Date range</label>
+                                <select data-filter>
+                                    <option>Last 30 days</option>
+                                    <option>This quarter</option>
+                                    <option>This year</option>
+                                </select>
+                            </div>
+                            <button id="downloadReportBtn" class="button lime" style="margin-top:16px;width:100%">
+                                Generate Report ⇩
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <section class="table-card card">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">Recent reports</h2>
+            <span class="card-subtitle">
+                Previously generated demo exports
+            </span>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Report</th>
+                    <th>Period</th>
+                    <th>Format</th>
+                    <th>Created</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td><strong>Monthly sales summary</strong></td>
+                    <td>June 2026</td>
+                    <td>CSV</td>
+                    <td>Jun 19, 2026</td>
+                    <td><span class="status">Ready</span></td>
+                    <td>
+                        <button class="text-button"
+                            onclick="window.location.href='/api/reports/download'">
+                            Download
+                        </button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>Product performance</strong></td>
+                    <td>Q2 2026</td>
+                    <td>CSV</td>
+                    <td>Jun 18, 2026</td>
+                    <td><span class="status">Ready</span></td>
+                    <td>
+                        <button class="text-button"
+                            onclick="window.location.href='/api/reports/download'">
+                            Download
+                        </button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>Customer growth</strong></td>
+                    <td>2026</td>
+                    <td>CSV</td>
+                    <td>Jun 17, 2026</td>
+                    <td><span class="status">Ready</span></td>
+                    <td>
+                        <button class="text-button"
+                            onclick="window.location.href='/api/reports/download'">
+                            Download
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+            </main>
+        </div>
+    </div>
+    <div class="demo-toast"></div>
+    <script src="js/dashboard.js"></script>
+
+
+    <script>
+        const reportBtn = document.getElementById("downloadReportBtn");
+
+        if (reportBtn) {
+            reportBtn.addEventListener("click", () => {
+                window.location.href = "/api/reports/download";
+            });
+        }
+    </script>
+    <footer class="app-footer">
+        ShopInsights © 2026 | Designed by:Samruddhi Nade,Raisa Sebastian,Nirmiti Vidhate
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ShopInsights turns e-commerce data into clear, actionable business insights.">
+  <title>ShopInsights | E-Commerce Analytics</title>
+
+  <!-- Google Fonts supplies the clean typefaces used throughout the landing page. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- The decorative grid and glow sit behind the content and do not affect layout. -->
+  <div class="page-grid" aria-hidden="true"></div>
+
+  <header class="site-header" id="home">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="ShopInsights home">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span>Shop<span>Insights</span></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="nav-links">
+        <a class="active" href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <a class="button button-small nav-cta" href="#contact">Get early access <span aria-hidden="true">↗</span></a>
+    </nav>
+
+    <!-- Hero introduces the product and provides two clear next actions. -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> Analytics made refreshingly clear</div>
+        <h1>Turn your store data into <em>decisions.</em></h1>
+        <p>See what is selling, understand who is buying, and find your next growth opportunity—all from one focused dashboard.</p>
+        <div class="hero-actions">
+          <a class="button" href="dashboard.html">Explore dashboard <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#how-it-works"><span class="play-icon" aria-hidden="true">▶</span> See how it works</a>
+        </div>
+        <div class="hero-proof">
+          <div class="avatar-stack" aria-hidden="true">
+            <span>JM</span><span>AK</span><span>SR</span>
+          </div>
+          <p><strong>Built for curious teams</strong><br>Simple enough to use every day.</p>
+        </div>
+      </div>
+
+      <!-- This is a static, illustrative dashboard mockup—not a real chart. -->
+      <div class="hero-visual" aria-label="Preview of the ShopInsights dashboard">
+        <div class="visual-orbit orbit-one" aria-hidden="true"></div>
+        <div class="visual-orbit orbit-two" aria-hidden="true"></div>
+
+        <div class="dashboard-preview">
+          <div class="preview-sidebar">
+            <div class="mini-logo"><i></i><i></i><i></i></div>
+            <span class="selected"></span><span></span><span></span><span></span>
+            <span class="sidebar-bottom"></span>
+          </div>
+          <div class="preview-main">
+            <div class="preview-topbar">
+              <div><small>Overview</small><strong>Good morning, Alex</strong></div>
+              <div class="preview-user"></div>
+            </div>
+            <div class="preview-kpis">
+              <div><small>Total revenue</small><strong>$84,290</strong><em>+12.8%</em></div>
+              <div><small>Total orders</small><strong>12,846</strong><em>+8.4%</em></div>
+              <div><small>Avg. order</small><strong>$68.20</strong><em>+5.2%</em></div>
+            </div>
+            <div class="preview-panels">
+              <div class="chart-panel">
+                <div class="panel-heading"><span>Revenue overview</span><small>Last 7 months</small></div>
+                <div class="chart-area">
+                  <span class="grid-line line-1"></span>
+                  <span class="grid-line line-2"></span>
+                  <span class="grid-line line-3"></span>
+                  <svg viewBox="0 0 500 160" role="img" aria-label="Decorative upward sales trend">
+                    <defs>
+                      <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#d6ff45" stop-opacity=".32"/>
+                        <stop offset="100%" stop-color="#d6ff45" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <path class="area" d="M0 140 C45 133 55 116 95 120 S155 140 190 105 S250 90 285 98 S345 55 380 68 S445 32 500 22 L500 160 L0 160 Z"/>
+                    <path class="line" d="M0 140 C45 133 55 116 95 120 S155 140 190 105 S250 90 285 98 S345 55 380 68 S445 32 500 22"/>
+                  </svg>
+                  <span class="chart-point"></span>
+                </div>
+              </div>
+              <div class="category-panel">
+                <div class="panel-heading"><span>Top categories</span><small>•••</small></div>
+                <div class="donut">
+                  <div><strong>68%</strong><small>Fashion</small></div>
+                </div>
+                <div class="legend"><span><i></i>Fashion</span><span><i></i>Tech</span><span><i></i>Home</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="floating-card floating-growth">
+          <span class="float-icon">↗</span>
+          <div><small>Growth this month</small><strong>+24.8%</strong></div>
+        </div>
+        <div class="floating-card floating-order">
+          <span class="order-dot">✓</span>
+          <div><strong>New order received</strong><small>#SI-2849 · just now</small></div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <!-- A compact trust strip bridges the hero and feature content. -->
+    <section class="trust-strip" aria-label="Product benefits">
+      <div class="container trust-items">
+        <span>Built for modern commerce</span>
+        <span><i>✓</i> Clear metrics</span>
+        <span><i>✓</i> Faster decisions</span>
+        <span><i>✓</i> Actionable insights</span>
+      </div>
+    </section>
+
+    <section class="features section container" id="features">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Everything in focus</span>
+          <h2>One dashboard.<br><em>Every answer.</em></h2>
+        </div>
+        <p>Move beyond spreadsheets and scattered reports. ShopInsights brings your most important store signals into one calm, connected view.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card feature-card-large lime-card">
+          <span class="feature-number">01</span>
+          <div class="feature-icon revenue-icon" aria-hidden="true">↗</div>
+          <h3>Revenue Analytics</h3>
+          <p>Understand your revenue at a glance and spot the moments that drive meaningful growth.</p>
+          <div class="mini-bars" aria-hidden="true">
+            <span style="height: 28%"></span><span style="height: 46%"></span><span style="height: 38%"></span>
+            <span style="height: 67%"></span><span style="height: 56%"></span><span style="height: 82%"></span><span style="height: 100%"></span>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-number">02</span>
+          <div class="feature-icon" aria-hidden="true">◎</div>
+          <h3>Sales Tracking</h3>
+          <p>Follow performance across every order, period, and sales channel.</p>
+          <a href="#contact" aria-label="Learn more about sales tracking">Learn more <span>↗</span></a>
+        </article>
+
+        <article class="feature-card dark-card">
+          <span class="feature-number">03</span>
+          <div class="feature-icon" aria-hidden="true">◇</div>
+          <h3>Product Insights</h3>
+          <p>Know your winners, your slow movers, and where to focus next.</p>
+          <a href="#contact" aria-label="Learn more about product insights">Learn more <span>↗</span></a>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-number">04</span>
+          <div class="feature-icon" aria-hidden="true">♙</div>
+          <h3>Customer Analytics</h3>
+          <p>Understand the people behind each purchase and what keeps them coming back.</p>
+          <a href="#contact" aria-label="Learn more about customer analytics">Learn more <span>↗</span></a>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-number">05</span>
+          <div class="feature-icon" aria-hidden="true">▤</div>
+          <h3>Reports</h3>
+          <p>Turn your key numbers into polished, easy-to-share summaries.</p>
+          <a href="#contact" aria-label="Learn more about reports">Learn more <span>↗</span></a>
+        </article>
+
+        <article class="feature-card feature-card-wide">
+          <div>
+            <span class="feature-number">06</span>
+            <div class="feature-icon" aria-hidden="true">⌁</div>
+            <h3>Trend Visualization</h3>
+            <p>See patterns forming before they become obvious and plan with confidence.</p>
+          </div>
+          <div class="trend-graphic" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <svg viewBox="0 0 280 110">
+              <path d="M0 92 C36 92 40 60 74 70 S120 89 145 55 S190 62 218 32 S252 17 280 8"/>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="process section" id="how-it-works">
+      <div class="container">
+        <div class="centered-heading">
+          <span class="section-kicker">A clearer path forward</span>
+          <h2>From raw data to <em>real direction.</em></h2>
+          <p>Three simple steps. No complicated setup. Just the information you need to move.</p>
+        </div>
+        <div class="process-grid">
+          <article>
+            <span class="step-number">01</span>
+            <div class="step-icon" aria-hidden="true">⇧</div>
+            <h3>Upload Data</h3>
+            <p>Bring your store data into one secure, organized workspace.</p>
+          </article>
+          <span class="process-arrow" aria-hidden="true">→</span>
+          <article>
+            <span class="step-number">02</span>
+            <div class="step-icon" aria-hidden="true">⌁</div>
+            <h3>Analyze</h3>
+            <p>ShopInsights organizes the numbers and reveals the patterns that matter.</p>
+          </article>
+          <span class="process-arrow" aria-hidden="true">→</span>
+          <article>
+            <span class="step-number">03</span>
+            <div class="step-icon" aria-hidden="true">✦</div>
+            <h3>Generate Insights</h3>
+            <p>Turn clear findings into confident, practical next steps.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about section container" id="about">
+      <div class="about-visual">
+        <span class="about-label">Clarity over clutter</span>
+        <div class="big-stat"><strong>10×</strong><span>less time<br>finding answers</span></div>
+        <div class="about-shape" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="about-copy">
+        <span class="section-kicker">Why ShopInsights</span>
+        <h2>Your numbers have a story. <em>We make it visible.</em></h2>
+        <p>ShopInsights was imagined for store owners and growing teams who want to understand their business without becoming data experts.</p>
+        <p>Our goal is simple: replace complexity with clarity, so every number leads to a smarter question—and every question leads to action.</p>
+        <div class="about-values">
+          <span><i>01</i> Simple by design</span>
+          <span><i>02</i> Insight before noise</span>
+          <span><i>03</i> Built for action</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- The form is intentionally UI-only in Phase 1. JavaScript shows a demo message. -->
+    <section class="contact section" id="contact">
+      <div class="container contact-layout">
+        <div class="contact-copy">
+          <span class="section-kicker">Let's talk data</span>
+          <h2>Ready to see your store <em>more clearly?</em></h2>
+          <p>Tell us a little about your business. We’ll keep you in the loop as ShopInsights takes shape.</p>
+          <a href="mailto:hello@shopinsights.example">hello@shopinsights.example <span>↗</span></a>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <div class="form-row">
+            <label>First name<input type="text" name="firstName" placeholder="Alex" required></label>
+            <label>Last name<input type="text" name="lastName" placeholder="Morgan" required></label>
+          </div>
+          <label>Email address<input type="email" name="email" placeholder="alex@yourstore.com" required></label>
+          <label>What would you like to understand better?
+            <textarea name="message" rows="4" placeholder="Tell us about your store and your analytics goals..."></textarea>
+          </label>
+          <button class="button" type="submit">Join the early list <span aria-hidden="true">→</span></button>
+          <p class="form-message" id="form-message" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <a class="brand brand-light" href="#home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Shop<span>Insights</span></span>
+      </a>
+      <p>Better questions.<br>Clearer answers.</p>
+      <div class="footer-links">
+        <a href="#home">Home</a><a href="#features">Features</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 ShopInsights. Built for better decisions.</span>
+      <span>Phase 1 · Frontend concept</span>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+<footer class="app-footer">
+    ShopInsights © 2026 | Designed by:Samruddhi Nade,Raisa Sebastian,Nirmiti Vidhate
+</footer>
+</body>
+</html>

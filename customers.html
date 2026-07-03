@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Customers | ShopInsights</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar"><a class="brand" href="index.html"><span
+                    class="brand-mark"><i></i><i></i><i></i></span><span>Shop<span>Insights</span></span></a><span
+                class="nav-label">Workspace</span>
+            <nav class="side-nav"><a href="dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a><a
+                    href="sales.html"><span class="nav-icon">↗</span>Sales</a><a href="products.html"><span
+                        class="nav-icon">◇</span>Products</a><a class="active" href="customers.html"><span
+                        class="nav-icon">♙</span>Customers</a><a href="reports.html"><span
+                        class="nav-icon">▤</span>Reports</a></nav>
+            <div class="sidebar-help"><strong>Know your audience</strong>
+                <p>Customer profiles use fictional Phase 2 demo data.</p><a href="index.html">Back to website →</a>
+            </div>
+        </aside>
+        <div class="sidebar-overlay"></div>
+        <div class="app-main">
+            <header class="topbar"><button class="mobile-menu">☰</button><label class="search-box">⌕<input type="search"
+                        placeholder="Search customers..."></label>
+                <div class="top-actions">
+                    <div class="top-actions">
+
+                        <a href="/logout" class="button secondary">
+                            Logout
+                        </a>
+
+                        <div class="user-chip">
+                            <span class="avatar">AM</span>
+                            <div>
+                                <strong>Alex Morgan</strong>
+                                <small>Store manager</small>
+                            </div>
+                        </div>
+                    </div>
+            </header>
+            <main class="page-content">
+                <div class="page-heading">
+                    <div>
+                        <h1>Customer analytics</h1>
+                        <p>Understand growth, loyalty, and customer value.</p>
+                    </div>
+                    <div class="heading-actions"><button class="button secondary" id="createSegmentBtn">
+    ♙ Create segment
+</button>
+
+<button class="button" id="exportBtn">
+    ⇩ Export list
+</button></div>
+                </div>
+                <section class="kpi-grid">
+
+                    <article class="card kpi-card" id="totalCard">
+                        <div class="kpi-top">
+                            <span class="kpi-icon">♙</span>
+                        </div>
+                        <span class="kpi-label">Total customers</span>
+                        <strong class="kpi-value">8,492</strong>
+                        <span class="change">↑ 6.2%</span>
+                    </article>
+
+                    <article class="card kpi-card" id="newCard">
+                        <div class="kpi-top">
+                            <span class="kpi-icon">＋</span>
+                        </div>
+                        <span class="kpi-label">New customers</span>
+                        <strong class="kpi-value">684</strong>
+                        <span class="change">↑ 9.8%</span>
+                    </article>
+
+                    <article class="card kpi-card" id="repeatCard">
+                        <div class="kpi-top">
+                            <span class="kpi-icon">↻</span>
+                        </div>
+                        <span class="kpi-label">Repeat purchase rate</span>
+                        <strong class="kpi-value">38.6%</strong>
+                        <span class="change">↑ 2.4%</span>
+                    </article>
+
+                    <article class="card kpi-card" id="valueCard">
+                        <div class="kpi-top">
+                            <span class="kpi-icon">$</span>
+                        </div>
+                        <span class="kpi-label">Customer lifetime value</span>
+                        <strong class="kpi-value">$286</strong>
+                        <span class="change">↑ 7.1%</span>
+                    </article>
+
+                </section>
+                <section class="split-grid">
+
+    <article class="card">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">Customer growth</h2>
+                <span class="card-subtitle">New customers by month</span>
+            </div>
+
+            <select class="select" id="yearFilter">
+    <option value="2025">2025</option>
+    <option value="2026" selected>2026</option>
+</select>
+        </div>
+
+        <div class="bar-chart">
+
+    <div class="bar-item"><span style="height:35%" title="35 new customers"></span><small>Jan</small></div>
+<div class="bar-item"><span style="height:40%" title="4 new customers"></span><small>Feb</small></div>
+<div class="bar-item"><span style="height:45%" title="5 new customers"></span><small>Mar</small></div>
+<div class="bar-item"><span style="height:55%" title="5 new customers"></span><small>Apr</small></div>
+<div class="bar-item"><span style="height:65%" title="6 new customers"></span><small>May</small></div>
+<div class="bar-item"><span style="height:70%" title="7 new customers"></span><small>Jun</small></div>
+<div class="bar-item"><span style="height:60%" title="7 new customers"></span><small>Jul</small></div>
+<div class="bar-item"><span style="height:75%" title="5 new customers"></span><small>Aug</small></div>
+<div class="bar-item"><span style="height:82%" title="2 new customers"></span><small>Sep</small></div>
+<div class="bar-item"><span style="height:88%" title="8 new customers"></span><small>Oct</small></div>
+<div class="bar-item"><span style="height:92%" title="2 new customers"></span><small>Nov</small></div>
+<div class="bar-item active"><span style="height:100%" title="10 new customers"></span><small>Dec</small></div>
+
+</div>
+    </article>
+
+    <article class="card">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">Customer segments</h2>
+                <span class="card-subtitle">By purchasing behavior</span>
+            </div>
+        </div>
+
+        <div class="donut-wrap">
+            <div class="donut" id="donutChart"
+                style="background:conic-gradient(#aeca2b 0 34%,#287251 34% 62%,#f3a45d 62% 82%,#d9dedb 82%)">
+
+                <div class="donut-center">
+                    <strong id="donutCount">12</strong>
+                    <small>Customers</small>
+                </div>
+            </div>
+
+            <div class="legend">
+                <span><i></i>Loyal <b>34%</b></span>
+                <span><i></i>Active <b>28%</b></span>
+                <span><i></i>New <b>20%</b></span>
+                <span><i></i>At risk <b>18%</b></span>
+            </div>
+        </div>
+    </article>
+
+</section>
+
+<section class="table-card card">
+
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">Top customers</h2>
+            <span class="card-subtitle">Ranked by lifetime spend</span>
+        </div>
+
+        <div class="filter-control">
+            <label>Segment</label>
+
+            <select id="segmentFilter">
+    <option>All customers</option>
+    <option>Loyal</option>
+    <option>Active</option>
+    <option>New</option>
+</select>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Join date</th>
+                    <th>Orders</th>
+                    <th>Total spent</th>
+                    <th>Last order</th>
+                    <th>Segment</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Olivia Martin</td>
+                    <td>Jan 14, 2025</td>
+                    <td>28</td>
+                    <td>$3,842</td>
+                    <td>Today</td>
+                    <td>Loyal</td>
+                </tr>
+
+                <tr>
+                    <td>Noah Williams</td>
+                    <td>Mar 02, 2025</td>
+                    <td>23</td>
+                    <td>$3,125</td>
+                    <td>Today</td>
+                    <td>Loyal</td>
+                </tr>
+
+                <tr>
+                    <td>Emma Davis</td>
+                    <td>Jul 18, 2025</td>
+                    <td>19</td>
+                    <td>$2,740</td>
+                    <td>Yesterday</td>
+                    <td>Active</td>
+                </tr>
+
+                <tr>
+    <td>Liam Brown</td>
+    <td>Nov 26, 2025</td>
+    <td>14</td>
+    <td>$1,984</td>
+    <td>Yesterday</td>
+    <td>New</td>
+</tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+<script src="js/dashboard.js"></script>
+
+<script>
+
+const yearFilter = document.getElementById("yearFilter");
+const segmentFilter = document.getElementById("segmentFilter");
+const donutChart = document.getElementById("donutChart");
+const donutCount = document.getElementById("donutCount");
+
+const totalCard = document.getElementById("totalCard");
+const newCard = document.getElementById("newCard");
+const repeatCard = document.getElementById("repeatCard");
+const valueCard = document.getElementById("valueCard");
+
+
+// =====================
+// KPI CARD CLICK
+// =====================
+
+document.querySelectorAll(".kpi-card").forEach(card => {
+
+    card.addEventListener("click", function () {
+
+        // remove highlight from all cards
+        document.querySelectorAll(".kpi-card").forEach(c => {
+            c.classList.remove("selected-card");
+        });
+
+        // highlight clicked card
+        this.classList.add("selected-card");
+
+        const title =
+            this.querySelector(".kpi-label").textContent;
+
+        // Total Customers
+        if (title === "Total customers") {
+
+            segmentFilter.value = "All customers";
+            segmentFilter.dispatchEvent(new Event("change"));
+
+        }
+
+        // New Customers
+        else if (title === "New customers") {
+
+            segmentFilter.value = "New";
+            segmentFilter.dispatchEvent(new Event("change"));
+
+        }
+
+        // Repeat Customers
+        else if (title === "Repeat purchase rate") {
+
+            segmentFilter.value = "Loyal";
+            segmentFilter.dispatchEvent(new Event("change"));
+
+        }
+
+        // Customer Lifetime Value
+        else if (title === "Customer lifetime value") {
+
+            alert("Average customer value: $" +
+                this.querySelector(".kpi-value").textContent);
+        }
+
+    });
+
+});
+
+
+// =====================
+// SEGMENT FILTER
+// =====================
+
+
+segmentFilter.addEventListener("change", function () {
+
+    const value = this.value;
+    const rows = document.querySelectorAll("tbody tr");
+    let visibleCount = 0;
+
+    rows.forEach(row => {
+
+    const segment = row.cells[5].textContent.trim();
+
+    if (value === "All customers") {
+        row.style.display = "";
+        visibleCount++;
+    }
+
+    else if (segment === value) {
+        row.style.display = "";
+        visibleCount++;
+    }
+
+    else {
+        row.style.display = "none";
+    }
+
+});
+
+    if (value === "Loyal") {
+
+        donutChart.style.background =
+    "conic-gradient(#287251 0 50%, #aeca2b 50% 80%, #f3a45d 80% 100%)";
+
+        totalCard.querySelector(".kpi-value").textContent = visibleCount;
+        donutCount.textContent = visibleCount;
+    }
+
+    else if (value === "Active") {
+
+        donutChart.style.background =
+    "conic-gradient(#aeca2b 0 60%, #287251 60% 85%, #f3a45d 85% 100%)";
+
+        totalCard.querySelector(".kpi-value").textContent = visibleCount;
+        donutCount.textContent = visibleCount;
+    }
+
+    else if (value === "New") {
+
+        donutChart.style.background =
+    "conic-gradient(#f3a45d 0 70%, #287251 70% 90%, #aeca2b 90% 100%)";
+
+        totalCard.querySelector(".kpi-value").textContent = visibleCount;
+        donutCount.textContent = visibleCount;
+    }
+
+    else {
+
+        donutChart.style.background =
+            "conic-gradient(#aeca2b 0 34%, #287251 34% 62%, #f3a45d 62% 82%, #d9dedb 82%)";
+
+        totalCard.querySelector(".kpi-value").textContent = visibleCount;
+        donutCount.textContent = visibleCount;
+    }
+
+});
+// =====================
+// CREATE SEGMENT BUTTON
+// =====================
+
+const createSegmentBtn =
+document.getElementById("createSegmentBtn");
+
+createSegmentBtn.addEventListener("click", function () {
+
+    const segmentName =
+        prompt("Enter new segment name:");
+
+    if (segmentName && segmentName.trim() !== "") {
+
+        const option = document.createElement("option");
+        option.textContent = segmentName;
+
+        segmentFilter.appendChild(option);
+
+        alert(segmentName + " segment created!");
+
+    }
+});
+
+
+// =====================
+// EXPORT CUSTOMER LIST
+// =====================
+
+const exportBtn =
+document.getElementById("exportBtn");
+
+exportBtn.addEventListener("click", function () {
+
+    let csv =
+        "Customer,Join Date,Orders,Total Spent,Last Order,Segment\n";
+
+    document.querySelectorAll("tbody tr").forEach(row => {
+
+        if (row.style.display !== "none") {
+
+            const rowData = [];
+
+            row.querySelectorAll("td").forEach(cell => {
+                rowData.push(cell.textContent.trim());
+            });
+
+            csv += rowData.join(",") + "\n";
+        }
+    });
+
+    const blob = new Blob([csv],
+        { type: "text/csv" });
+
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "customers.csv";
+
+    document.body.appendChild(a);
+    a.click();
+
+    document.body.removeChild(a);
+
+    URL.revokeObjectURL(url);
+
+});
+
+// =====================
+// BAR CHART INTERACTION
+// =====================
+
+const bars = document.querySelectorAll(".bar-item");
+
+bars.forEach(bar => {
+
+    bar.addEventListener("click", function () {
+
+        // remove old selection
+        bars.forEach(b => b.classList.remove("active"));
+
+        // highlight clicked bar
+        this.classList.add("active");
+
+        // get month name
+        const month =
+            this.querySelector("small").textContent;
+
+        alert("Showing customer data for " + month);
+
+        // Example KPI updates
+        if (month === "Jan") {
+            totalCard.querySelector(".kpi-value").textContent = "5";
+            newCard.querySelector(".kpi-value").textContent = "2";
+        }
+
+        else if (month === "Feb") {
+            totalCard.querySelector(".kpi-value").textContent = "7";
+            newCard.querySelector(".kpi-value").textContent = "3";
+        }
+
+        else if (month === "Mar") {
+            totalCard.querySelector(".kpi-value").textContent = "8";
+            newCard.querySelector(".kpi-value").textContent = "4";
+        }
+
+        else if (month === "Apr") {
+            totalCard.querySelector(".kpi-value").textContent = "10";
+            newCard.querySelector(".kpi-value").textContent = "5";
+        }
+
+        else if (month === "May") {
+            totalCard.querySelector(".kpi-value").textContent = "11";
+            newCard.querySelector(".kpi-value").textContent = "6";
+        }
+
+        else if (month === "Jun") {
+            totalCard.querySelector(".kpi-value").textContent = "12";
+            newCard.querySelector(".kpi-value").textContent = "8";
+        }
+
+    });
+
+});
+
+const growthData = {
+
+    "2025": [25,40,55,65,75,90,60,70,80,85,92,98],
+
+    "2026": [35,46,52,61,74,91,68,78,84,89,95,100]
+
+};
+
+yearFilter.addEventListener("change", function(){
+
+    const selectedYear = this.value;
+
+    const values = growthData[selectedYear];
+
+    document.querySelectorAll(".bar-item").forEach((bar,index)=>{
+
+    const span = bar.querySelector("span");
+
+    span.style.height = values[index] + "%";
+
+    // Show value on hover
+    span.title = values[index] + " new customers";
+
+});
+
+
+if(selectedYear === "2025"){
+
+    totalCard.querySelector(".kpi-value").textContent = "10";
+    newCard.querySelector(".kpi-value").textContent = "6";
+    repeatCard.querySelector(".kpi-value").textContent = "80%";
+    valueCard.querySelector(".kpi-value").textContent = "$520";
+}
+
+else{
+
+    totalCard.querySelector(".kpi-value").textContent = "12";
+    newCard.querySelector(".kpi-value").textContent = "8";
+    repeatCard.querySelector(".kpi-value").textContent = "100%";
+    valueCard.querySelector(".kpi-value").textContent = "$622";
+}
+});
+</script>
+</main>
+</div>
+</div>
+
+                <footer class="app-footer">
+                    ShopInsights © 2026 | Designed by:Samruddhi Nade,Raisa Sebastian,Nirmiti Vidhate
+                </footer>
+
+</body>
+
+</html>
